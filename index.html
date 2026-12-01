@@ -1,1 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Reset Illuminations - Attendance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RI</div>
+
+    <div class="company">
+        <h1>RESET ILLUMINATIONS</h1>
+        <p>PRIVATE LIMITED</p>
+    </div>
+
+    <button id="adminButton">ADMIN</button>
+</header>
+
+<main>
+
+    <section class="attendance-card">
+
+        <h2>STAFF ATTENDANCE</h2>
+
+        <p class="subtitle">
+            Daily Staff Entry System
+        </p>
+
+        <form id="attendanceForm">
+
+            <label>Select Date</label>
+            <input type="date" id="date" required readonly>
+            <label>Staff Name</label>
+            <select id="staff" required>
+                <option value="">Select Staff</option>
+            </select>
+
+            <label>Attendance Type</label>
+            <select id="type" required>
+                <option value="morning">Morning - IN TIME</option>
+                <option value="evening">Evening - OUT TIME</option>
+            </select>
+
+            <label id="timeLabel">IN TIME</label>
+            <input type="time" id="time" required>
+
+            <label>Site Name</label>
+            <input
+                type="text"
+                id="site"
+                placeholder="Enter site / project name"
+                required
+            >
+
+            <button type="submit" class="save-button">
+                SAVE ATTENDANCE
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- ADMIN LOGIN -->
+
+<div id="adminModal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <button id="closeAdmin" class="close-button">×</button>
+
+        <div id="loginSection">
+
+            <h2>ADMIN LOGIN</h2>
+
+            <form id="loginForm">
+
+                <label>Username</label>
+                <input type="text" id="username" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit" class="save-button">
+                    LOGIN
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </div>
+
+        <div id="dashboard" class="hidden">
+
+            <h2>ADMIN DASHBOARD</h2>
+
+            <button id="logoutButton">LOGOUT</button>
+
+            <h3>ATTENDANCE RECORDS</h3>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Staff</th>
+                            <th>Morning In</th>
+                            <th>Morning Site</th>
+                            <th>Evening Out</th>
+                            <th>Evening Site</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
